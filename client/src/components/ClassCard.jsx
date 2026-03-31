@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock, BookOpen, FileText, Edit2, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Clock, BookOpen, FileText, Edit2, Trash2, ChevronDown, ChevronUp, Zap } from 'lucide-react';
 import api from '../api/client';
+import { useDevMode } from '../context/DevModeContext';
 
 // Colour palette cycling by subject name hash
 const COLOURS = [
@@ -31,10 +32,12 @@ export default function ClassCard({ cls, onDeleted }) {
   const [expanded, setExpanded] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const navigate = useNavigate();
+  const { devMode } = useDevMode();
   const colour = subjectColour(cls.subject);
 
   async function handleDelete() {
-    if (!window.confirm(`Delete "${cls.subject}"?`)) return;
+    // Dev mode: no confirmation dialog; normal mode: confirm first
+    if (!devMode && !window.confirm(`Delete "${cls.subject}"?`)) return;
     setDeleting(true);
     try {
       await api.delete(`/classes/${cls.id}`);
@@ -47,27 +50,40 @@ export default function ClassCard({ cls, onDeleted }) {
   }
 
   return (
-    <div className={`rounded-lg border p-3 ${colour} space-y-1`}>
+    <div className={`rounded-lg border p-3 ${colour} space-y-1 ${devMode ? 'ring-1 ring-orange-300' : ''}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <BookOpen size={14} className="shrink-0 mt-0.5" />
           <span className="font-semibold text-sm truncate">{cls.subject}</span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          <button
-            onClick={() => navigate(`/log/${cls.id}`)}
-            className="p-1 rounded hover:bg-black/10 transition-colors"
-            title="Edit"
-          >
-            <Edit2 size={13} />
-          </button>
+          {!devMode && (
+            <button
+              onClick={() => navigate(`/log/${cls.id}`)}
+              className="p-1 rounded hover:bg-black/10 transition-colors"
+              title="Edit"
+            >
+              <Edit2 size={13} />
+            </button>
+          )}
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="p-1 rounded hover:bg-red-200 transition-colors"
-            title="Delete"
+            className={`p-1 rounded transition-colors ${
+              devMode
+                ? 'bg-red-500 text-white hover:bg-red-600 px-2 py-0.5 text-xs font-bold flex items-center gap-1'
+                : 'hover:bg-red-200'
+            }`}
+            title={devMode ? 'Quick delete (dev mode)' : 'Delete'}
           >
-            <Trash2 size={13} />
+            {devMode ? (
+              <>
+                <Zap size={11} />
+                Delete
+              </>
+            ) : (
+              <Trash2 size={13} />
+            )}
           </button>
         </div>
       </div>

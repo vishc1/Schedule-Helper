@@ -3,7 +3,7 @@ import DayCell from './DayCell';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-export default function CalendarGrid({ month, classMap, selectedDate, onSelectDate }) {
+export default function CalendarGrid({ month, classMap, selectedDate, onSelectDate, onDeleted }) {
   const monthStart = startOfMonth(month);
   const monthEnd = endOfMonth(month);
   const gridStart = startOfWeek(monthStart);
@@ -40,6 +40,7 @@ export default function CalendarGrid({ month, classMap, selectedDate, onSelectDa
               classes={classMap[key] || []}
               isSelected={isSelected}
               onSelect={onSelectDate}
+              onDeleted={onDeleted}
             />
           );
         })}

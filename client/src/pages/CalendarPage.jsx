@@ -77,6 +77,7 @@ export default function CalendarPage() {
             classMap={classMap}
             selectedDate={selectedDate}
             onSelectDate={setSelectedDate}
+            onDeleted={handleDeleted}
           />
         </div>
 

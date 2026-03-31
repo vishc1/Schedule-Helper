@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { UserProvider, useUser } from './context/UserContext';
+import { DevModeProvider } from './context/DevModeContext';
 import Navbar from './components/Navbar';
+import DevModeBanner from './components/DevModeBanner';
 import LoginPage from './pages/LoginPage';
 import CalendarPage from './pages/CalendarPage';
 import LogClassPage from './pages/LogClassPage';
@@ -21,6 +23,7 @@ function AppRoutes() {
   return (
     <>
       {user && <Navbar />}
+      {user && <DevModeBanner />}
       <Routes>
         <Route path="/" element={user ? <Navigate to="/calendar" replace /> : <LoginPage />} />
         <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
@@ -35,10 +38,12 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <UserProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
-    </UserProvider>
+    <DevModeProvider>
+      <UserProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </UserProvider>
+    </DevModeProvider>
   );
 }
