@@ -17,7 +17,7 @@ router.post('/', (req, res) => {
     const result = db
       .prepare('INSERT INTO users (username, display_name) VALUES (?, ?)')
       .run(clean, display_name?.trim() || null);
-    user = db.prepare('SELECT * FROM users WHERE id = ?').get(result.lastInsertRowid);
+    user = db.prepare('SELECT * FROM users WHERE id = ?').get(Number(result.lastInsertRowid));
   }
 
   res.json(user);

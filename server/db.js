@@ -12,11 +12,4 @@ db.exec('PRAGMA foreign_keys = ON');
 const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
 db.exec(schema);
 
-// Wrap prepare to provide a compatible interface (all/get/run matching better-sqlite3 API)
-const _prepare = db.prepare.bind(db);
-db.prepare = function (sql) {
-  const stmt = _prepare(sql);
-  return stmt;
-};
-
 module.exports = db;

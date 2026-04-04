@@ -68,7 +68,7 @@ router.post('/', (req, res) => {
       notes?.trim() || null
     );
 
-  const created = db.prepare('SELECT * FROM classes WHERE id = ?').get(result.lastInsertRowid);
+  const created = db.prepare('SELECT * FROM classes WHERE id = ?').get(Number(result.lastInsertRowid));
   res.status(201).json(created);
 });
 
